@@ -42,10 +42,3 @@ const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || 
   </div>
 </Base>
 
-<script>
-  var start = new Date(2013, 7, 1);
-  var now = new Date();
-  var years = Math.floor((now - start) / (365.25 * 24 * 60 * 60 * 1000));
-  var el = document.getElementById('years-exp');
-  if (el) el.textContent = String(years);
-</script>
