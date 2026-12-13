@@ -1,27 +1,34 @@
 ---
-title: 'Tweening a Vector3 along a parabola in Godot'
-description: 'The lerp-plus-bump trick for pretty arcs, explained simply with pictures.'
+title: 'Tween with parabola made easy.'
+description: 'Move an object in 3d along an arc.'
 pubDate: 2026-11-27
-tags: ['godot', 'tweens']
+tags: ['godot', 'tweens', 'math', 'gamedev']
 draft: true
 ---
 
-You want a coin, a grenade, or a fireball to lob from A to B in a satisfying
-arc. Godot's `Tween` has a whole menu of easing — `TRANS_BOUNCE`,
-`TRANS_ELASTIC`, `TRANS_SINE` — but every one of them bends *time*, not
-*space*. Your object still travels the straight line from A to B; it just
-changes its mind about how fast to travel it.
+Tweens in general are used all over the place, but often you want to move a game obeject in an arc.
+Well it turns out learning how to calculate a parabola is pretty easy and incredibly useful in gamedev.
 
-The fix is one line of math, and it's the same trick in 2D and 3D. We'll plot
-it in 2D so you can see it work.
+## What exactly is a tween anyway?
 
-## What a tween actually gives you
+A tween gradually changes a value over time. The simplest type of tween is a **linear tween**.
 
-A linear tween is a stopwatch: it hands you a number `t` that runs from 0 to
-1 over the duration. That's all it does. Position, color, rotation — whatever
-you want to change, *you* compute from `t`.
+Think of it like a stopwatch. You have a number `t` that runs from `0` to `1` at a constant rate over the duration. Position, color, rotation, whatever you want to change can be calculated using `t`.
 
-## The straight line
+
+```gdscript
+for i in range(11):
+    var t = i / 10.0
+    position.x = 100 * t
+    await get_tree().create_timer(0.1).timeout
+```
+
+As `t` goes from `0` to `1`, the position goes from `0` to `100`. You can apply the same idea to color, rotation, scale — anything you want to change over time.
+
+
+## Lets start with a straight line
+
+!! BEGIN HERE !!
 
 Walking from $\mathbf{a}$ to $\mathbf{b}$ at fraction $t$ of the way:
 
